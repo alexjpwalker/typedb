@@ -60,6 +60,7 @@ __pycache__
 
 # AI tools
 .aider*
+.claude
 .clinerules
 .qodo
 memory-bank

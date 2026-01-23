@@ -271,7 +271,12 @@ impl TransactionService {
                         .map_err(|typedb_source| TransactionServiceError::TransactionFailed { typedb_source })
                 })
                 .await
-                .unwrap()?;
+                .unwrap_or_else(|err| {
+                    event!(Level::ERROR, "Transaction open task panicked: {:?}", err);
+                    Err(TransactionServiceError::InternalError {
+                        message: format!("transaction open task failed: {}", err),
+                    })
+                })?;
                 Transaction::Read(transaction)
             }
             TransactionType::Write => {
@@ -280,7 +285,12 @@ impl TransactionService {
                         .map_err(|typedb_source| TransactionServiceError::TransactionFailed { typedb_source })
                 })
                 .await
-                .unwrap()?;
+                .unwrap_or_else(|err| {
+                    event!(Level::ERROR, "Transaction open task panicked: {:?}", err);
+                    Err(TransactionServiceError::InternalError {
+                        message: format!("transaction open task failed: {}", err),
+                    })
+                })?;
                 Transaction::Write(transaction)
             }
             TransactionType::Schema => {
@@ -289,7 +299,12 @@ impl TransactionService {
                         .map_err(|typedb_source| TransactionServiceError::TransactionFailed { typedb_source })
                 })
                 .await
-                .unwrap()?;
+                .unwrap_or_else(|err| {
+                    event!(Level::ERROR, "Transaction open task panicked: {:?}", err);
+                    Err(TransactionServiceError::InternalError {
+                        message: format!("transaction open task failed: {}", err),
+                    })
+                })?;
                 Transaction::Schema(transaction)
             }
         };
